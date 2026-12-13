@@ -1,0 +1,105 @@
+/* Afterglow design tokens. Read "## Design" in CLAUDE.md before changing anything here.
+   Warm near-black, neutral everything else, and one accent per role: <html data-role="..."> picks it. */
+:root {
+  color-scheme: dark;
+
+  /* Color */
+  --bg: #141112;
+  --surface: #1c1819;
+  --surface-2: #241f20;      /* hover on a surface, selected rows */
+  --line: #2e2829;           /* 1px rules between rows and sections */
+  --line-strong: #4a4243;    /* outlines of secondary controls */
+  --text: #f3eee9;
+  --muted: #a39a94;          /* 6.8:1 on --bg */
+  --fan: #ff6b57;            /* the four roles: coral, green, white, purple. Each is 6.7:1 or more on --bg */
+  --fan-ink: #1a0f0d;
+  --artist: #63cf83;
+  --artist-ink: #0b1a10;
+  --brand: #ffffff;
+  --brand-ink: #141112;
+  --organizer: #c08cf7;
+  --organizer-ink: #170d22;
+
+  --accent: var(--fan);      /* the one main action or the one number that matters */
+  --accent-hover: #ff806e;
+  --accent-active: #f2523d;
+  --accent-ink: var(--fan-ink);   /* text on accent */
+  --accent-text: var(--accent);   /* accent used as text (darker on paper) */
+
+  /* Type */
+  --font-display: "Bricolage Grotesque", sans-serif;
+  --font-ui: "Schibsted Grotesk", sans-serif;
+  --font-code: ui-monospace, monospace;    /* ticket codes only */
+  --t-13: 13px;
+  --t-15: 15px;
+  --t-17: 17px;
+  --t-22: 22px;
+  --t-32: 32px;
+  --t-48: 48px;
+  --t-72: 72px;
+  --leading: 1.45;
+  --leading-tight: 1.05;
+
+  /* Space */
+  --s-4: 4px;
+  --s-8: 8px;
+  --s-12: 12px;
+  --s-16: 16px;
+  --s-24: 24px;
+  --s-32: 32px;
+  --s-48: 48px;
+  --s-72: 72px;
+
+  /* Shape */
+  --r-control: 6px;
+  --r-media: 10px;
+  --r-round: 50%;            /* the record button and avatars only */
+
+  /* Motion */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --d-fast: 150ms;
+  --d-base: 200ms;
+  --d-slow: 250ms;
+
+  /* Layout */
+  --measure: 68ch;
+  --page: 1180px;
+  --page-narrow: 640px;
+  --control-h: 44px;
+}
+
+/* The other roles only change the accent. The brands keep their own colors, on their own data only. */
+:root[data-role="artist"] { --accent: var(--artist); --accent-hover: #7fdb9a; --accent-active: #4bb56b; --accent-ink: var(--artist-ink); }
+:root[data-role="brand"] { --accent: var(--brand); --accent-hover: #e9e4df; --accent-active: #d3ccc6; --accent-ink: var(--brand-ink); }
+:root[data-role="organizer"] { --accent: var(--organizer); --accent-hover: #cda5fa; --accent-active: #a96fe8; --accent-ink: var(--organizer-ink); }
+
+/* Printable reports: light paper, ink as the accent. Use <html data-theme="paper"> or print. */
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --bg: #f6f2ec;
+  --surface: #ffffff;
+  --surface-2: #efe9e1;
+  --line: #ddd5cc;
+  --line-strong: #b9afa5;
+  --text: #1d1a18;
+  --muted: #6b625c;          /* 5.3:1 on paper */
+  --accent: #1d1a18;
+  --accent-hover: #3a3431;
+  --accent-active: #000000;
+  --accent-ink: #f6f2ec;
+  --accent-text: #1d1a18;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #f6f2ec;
+    --surface: #ffffff;
+    --surface-2: #efe9e1;
+    --line: #ddd5cc;
+    --line-strong: #b9afa5;
+    --text: #1d1a18;
+    --muted: #6b625c;
+    --accent-text: #1d1a18;
+  }
+}

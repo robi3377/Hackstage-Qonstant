@@ -1,0 +1,6 @@
+# Development only: builds docs/presentation/Afterglow-presentation.pdf. The app itself never needs these.
+#   .venv/Scripts/python -m pip install -r docs/presentation/requirements.txt      (macOS/Linux: .venv/bin/python)
+#   .venv/Scripts/python -m playwright install chromium                            (once)
+playwright>=1.58,<2
+pypdfium2>=5,<6
+pillow>=11,<13

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" data-role="fan">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141112">
+  <meta name="description" content="Afterglow fan page: sign up with your ticket, film the show, take challenges and earn points.">
+  <title>Afterglow</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Afterglow">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // First visit (or "#welcome"): the opening, before the first paint. The rest is in js/welcome.js.
+    (function () {
+      var seen = null;
+      try { seen = localStorage.getItem("afterglow.welcomed"); } catch (_) { /* private mode */ }
+      if (location.hash === "#welcome" || (!seen && !location.hash)) document.documentElement.classList.add("welcoming");
+    })();
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="fan">
+  <!-- The first visit only: a short opening, then the choice of a role. -->
+  <section id="welcome" class="welcome" aria-label="Welcome" hidden>
+    <canvas id="welcome-lights" aria-hidden="true"></canvas>
+    <div class="welcome-in">
+      <p id="welcome-word" class="welcome-word">Afterglow</p>
+      <div id="welcome-ask" class="welcome-ask">
+        <h2 tabindex="-1">Who are you tonight?</h2>
+        <nav class="welcome-roles" aria-label="Choose a role">
+          <a href="./" data-welcome="fan"><strong>Fan</strong> <span>Take challenges, earn points.</span></a>
+          <a href="dashboard.html#artist" data-welcome="artist"><strong>Artist</strong> <span>Pick clips, shape your edits.</span></a>
+          <a href="dashboard.html#brand" data-welcome="brand"><strong>Brand</strong> <span>See when your logo was seen.</span></a>
+          <a href="dashboard.html#organizer" data-welcome="organizer"><strong>Organizer</strong> <span>Watch the crowd, fill the gaps.</span></a>
+        </nav>
+        <p class="hint">You can switch any time, at the top of the page.</p>
+      </div>
+    </div>
+    <button type="button" id="welcome-skip" class="btn btn-ghost welcome-skip">Skip</button>
+  </section>
+
+  <!-- The four roles, the same bar on every page. Each role has its own color (css/tokens.css). -->
+  <header class="roles">
+    <div class="roles-in">
+      <a class="wordmark" href="./">Afterglow</a>
+      <nav class="roles-nav" aria-label="Roles">
+      <a href="./" data-go="fan" aria-current="page">Fan</a>
+      <a href="dashboard.html#artist" data-go="artist">Artist</a>
+      <a href="dashboard.html#brand" data-go="brand">Brand</a>
+      <a href="dashboard.html#organizer" data-go="organizer">Organizer</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="fan-bar">
+    <div id="net-banner" class="net-banner" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <!-- Signed in: the fan's tabs, at the bottom on a phone and under the roles on a laptop. -->
+  <nav id="home-tabs" class="tabbar" aria-label="Fan page" hidden>
+    <div class="tabbar-tabs wrap wrap-narrow" role="tablist">
+      <button type="button" role="tab" id="tab-film" data-panel="film" aria-controls="panel-film" aria-selected="true">Film</button>
+      <button type="button" role="tab" id="tab-clips" data-panel="clips" aria-controls="panel-clips" aria-selected="false" tabindex="-1">Clips</button>
+      <button type="button" role="tab" id="tab-board" data-panel="board" aria-controls="panel-board" aria-selected="false" tabindex="-1">Leaderboard</button>
+      <button type="button" role="tab" id="tab-you" data-panel="you" aria-controls="panel-you" aria-selected="false" tabindex="-1">You</button>
+      <button type="button" role="tab" class="laptop" id="tab-join" data-panel="join" aria-controls="panel-join" aria-selected="false" tabindex="-1">Join by phone</button>
+    </div>
+  </nav>
+
+  <main class="wrap wrap-narrow">
+    <p id="step" class="label step" hidden></p>
+
+    <!-- ============ 1 of 3: the ticket (or log in) ============ -->
+    <section id="view-auth" class="screen" aria-labelledby="page-title" hidden>
+      <div class="auth-main">
+      <h1 id="page-title" class="display" tabindex="-1">Afterglow Night</h1>
+      <p id="show-line" class="lede">Mira Vale, 10 December 2026.</p>
+      <p class="intro">Sign up with your ticket, film the show, earn points. <span class="label">Simulated show</span></p>
+      <div class="tabs" role="tablist" aria-label="Account">
+        <button type="button" role="tab" id="tab-signup" aria-controls="form-signup" aria-selected="true">Sign up</button>
+        <button type="button" role="tab" id="tab-login" aria-controls="form-login" aria-selected="false">Log in</button>
+      </div>
+
+      <form id="form-signup" class="form auth-form" novalidate>
+        <label class="field">Ticket code
+          <input name="ticket_code" autocomplete="username" autocapitalize="characters" spellcheck="false"
+                 placeholder="AG-DEMO-0001" required>
+        </label>
+        <div class="demo-ticket">
+          <button type="button" class="btn btn-secondary" id="fresh-ticket">Use a demo ticket</button>
+          <p id="fresh-ticket-note" class="hint" role="status">No ticket? Get a demo one. <span class="label">Simulated</span></p>
+        </div>
+        <label class="field">Password
+          <input name="password" type="password" autocomplete="new-password" minlength="8" required
+                 placeholder="At least 8 characters">
+        </label>
+        <label class="field">Birth year
+          <input name="birth_year" type="number" inputmode="numeric" min="1900" max="2026" required placeholder="1999">
+        </label>
+        <p id="age-note" class="hint">We keep only your age group.</p>
+        <label class="field">Where are you standing?
+          <select name="zone" required><option value="">Choose your zone</option></select>
+        </label>
+        <div id="parent-box" class="parent-box" hidden>
+          <label class="check">
+            <input type="checkbox" name="parent_confirmed">
+            <span>A parent or guardian is with me and agrees.</span>
+          </label>
+          <p class="label">Simulated check</p>
+        </div>
+        <button class="btn btn-primary btn-block btn-lg" type="submit">Create account</button>
+        <p class="form-error" role="alert"></p>
+      </form>
+
+      <form id="form-login" class="form auth-form" novalidate hidden>
+        <label class="field">Ticket code
+          <input name="ticket_code" autocomplete="username" autocapitalize="characters" spellcheck="false"
+                 placeholder="AG-DEMO-0001" required>
+        </label>
+        <label class="field">Password
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn btn-primary btn-block btn-lg" type="submit">Log in</button>
+        <p class="form-error" role="alert"></p>
+      </form>
+      </div>
+      <aside class="auth-join laptop" aria-label="Join by phone" data-join></aside>
+    </section>
+
+    <!-- ============ 2 of 3: the Clip Passport and the leaderboard choice (also used to change them later) ============ -->
+    <section id="view-passport" class="screen" aria-labelledby="passport-title" hidden>
+      <h1 id="passport-title" class="display" tabindex="-1">Your Clip Passport</h1>
+      <p class="intro">Every clip you upload carries your choice about who may use it. Posts by the artist never show your
+        name, and you can change your choice any time.</p>
+      <form id="form-passport" class="form passport-form" novalidate>
+        <fieldset class="levels" id="levels">
+          <legend>Who may use your clips?</legend>
+        </fieldset>
+        <fieldset class="levels" id="board-choice">
+          <legend>How do you appear on the leaderboard?</legend>
+        </fieldset>
+        <p class="form-error" role="alert"></p>
+        <button class="btn btn-primary btn-block btn-lg" type="submit" id="passport-submit">Continue</button>
+        <button class="btn btn-ghost btn-block" type="button" id="passport-cancel" hidden>Keep my current choices</button>
+        <details class="disclosure">
+          <summary>The rules in full <i data-lucide="chevron-down"></i></summary>
+          <ul id="rules" class="rows rules"></ul>
+        </details>
+      </form>
+    </section>
+
+    <!-- ============ 3 of 3: the first challenge ============ -->
+    <section id="view-first" class="screen" aria-labelledby="first-title" hidden>
+      <h1 id="first-title" class="display" tabindex="-1">Your first challenge</h1>
+      <p id="first-line" class="lede"></p>
+      <p id="first-why" class="intro"></p>
+      <p id="first-sponsor" class="label" hidden></p>
+      <div class="first-actions">
+        <button class="btn btn-primary btn-block btn-lg" type="button" id="first-take">Take this challenge</button>
+        <button class="btn btn-ghost btn-block" type="button" id="first-skip">Not now</button>
+        <p id="first-error" class="form-error" role="alert"></p>
+      </div>
+    </section>
+
+    <!-- ============ Signed in ============ -->
+    <div id="view-home" hidden>
+      <div id="panel-film" role="tabpanel" aria-labelledby="tab-film">
+        <!-- Upload: a video-shaped button, tap or drop. A real <input type=file> covers it. -->
+        <section class="screen film" aria-labelledby="film-title">
+          <h1 id="film-title" class="sr-only" tabindex="-1">Upload a clip</h1>
+          <label class="upload-hero" id="upload-hero">
+            <i data-lucide="play"></i>
+            <span class="upload-word">Upload a clip</span>
+            <input id="file-capture" type="file" accept="video/*" multiple>
+          </label>
+          <ul id="queue" class="rows queue"></ul>
+          <p id="upload-status" class="status-line" role="status"></p>
+          <label class="field filmed-field">Filmed during
+            <select id="filmed-at">
+              <option value="">Read it from the video</option>
+            </select>
+          </label>
+          <p id="filmed-note" class="hint"></p>
+        </section>
+
+        <section id="mine-section" class="section" aria-labelledby="mine-title" hidden>
+          <h2 id="mine-title">Your challenge</h2>
+          <ul id="my-challenges" class="rows challenges"></ul>
+        </section>
+
+        <section class="section" aria-labelledby="challenges-title">
+          <h2 id="challenges-title">Challenges</h2>
+          <ul id="challenges" class="rows challenges" aria-live="polite"></ul>
+          <button type="button" class="btn btn-ghost more-btn" id="challenges-all" aria-expanded="false" hidden>Show all</button>
+          <p id="challenge-status" class="status-line" role="status"></p>
+          <p id="caps-note" class="hint caps-note"></p>
+        </section>
+
+        <section class="section section-apart" aria-labelledby="rewards-title">
+          <div class="section-head">
+            <h2 id="rewards-title">Rewards</h2>
+            <span class="label">Simulated</span>
+          </div>
+          <p class="points-big"><span id="points-total" class="points-num tabular">0</span> <span class="points-unit">points</span></p>
+          <p id="points-line" class="hint"></p>
+          <ul id="rewards" class="rows rewards"></ul>
+          <p id="rewards-status" class="status-line" role="status"></p>
+        </section>
+      </div>
+
+      <div id="panel-clips" role="tabpanel" aria-labelledby="tab-clips" hidden>
+        <section class="screen" aria-labelledby="clips-title">
+          <h1 id="clips-title" class="display" tabindex="-1">My clips</h1>
+          <ul id="clips" class="rows clips"></ul>
+        </section>
+        <section class="section" aria-labelledby="recap-title">
+          <h2 id="recap-title">My recap</h2>
+          <div id="recap" class="recap" aria-live="polite"></div>
+        </section>
+      </div>
+
+      <div id="panel-board" role="tabpanel" aria-labelledby="tab-board" hidden>
+        <section class="screen" aria-labelledby="board-title">
+          <h1 id="board-title" class="display" tabindex="-1">Leaderboard</h1>
+          <p id="board-line" class="lede">Loading the leaderboard.</p>
+          <div id="board"></div>
+          <div id="board-me" class="board-me"></div>
+        </section>
+      </div>
+
+      <div id="panel-you" role="tabpanel" aria-labelledby="tab-you" hidden>
+        <!-- The show: a concert program -->
+        <section class="screen" aria-labelledby="show-title">
+          <h1 id="show-title" class="display" tabindex="-1">Tonight's program</h1>
+          <p class="label">Simulated show</p>
+          <div id="show" class="show">
+            <p class="empty">Loading the show.</p>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="me-title">
+          <h2 id="me-title">Your ticket</h2>
+          <dl id="me" class="pairs me-pairs"></dl>
+          <div class="cluster actions">
+            <button type="button" class="btn btn-secondary" id="change-passport">Change my choices</button>
+            <button type="button" class="btn btn-secondary" id="install-btn" hidden>Install app</button>
+            <button type="button" class="btn btn-ghost" id="logout">Log out</button>
+          </div>
+          <p id="logout-note" class="status-line" data-tone="warn" role="status"></p>
+        </section>
+      </div>
+
+      <div id="panel-join" role="tabpanel" aria-labelledby="tab-join" hidden>
+        <section class="screen" aria-labelledby="join-title">
+          <h1 id="join-title" class="display" tabindex="-1">Join by phone</h1>
+          <div data-join></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="vendor/lucide/lucide.min.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/welcome.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/uploader.js"></script>
+  <script src="js/fan-more.js"></script>
+  <script src="js/fan.js"></script>
+</body>
+</html>

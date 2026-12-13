@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-role="artist">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141112">
+  <meta name="description" content="Afterglow Clip Review: like or skip fan clips; the queue learns the artist's taste.">
+  <title>Clip Review - Afterglow</title>
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="review">
+  <!-- The four roles, the same bar on every page. Each role has its own color (css/tokens.css). -->
+  <header class="roles">
+    <div class="roles-in">
+      <a class="wordmark" href="./">Afterglow</a>
+      <nav class="roles-nav" aria-label="Roles">
+      <a href="./" data-go="fan">Fan</a>
+      <a href="dashboard.html#artist" data-go="artist" aria-current="page">Artist</a>
+      <a href="dashboard.html#brand" data-go="brand">Brand</a>
+      <a href="dashboard.html#organizer" data-go="organizer">Organizer</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="review-head wrap wrap-narrow">
+    <div class="review-bar">
+      <h1 class="title">Clip Review</h1>
+      <button type="button" class="btn btn-ghost btn-sm" id="undo" aria-keyshortcuts="z" disabled>
+        <i data-lucide="undo-2"></i> Undo</button>
+    </div>
+    <p class="small"><span id="progress" class="tabular">Loading the clips.</span>
+      <span class="label after">Demo: no artist login</span></p>
+    <p id="taste" class="small muted" aria-live="polite"></p>
+    <p id="left-out" class="small muted" hidden></p>
+  </div>
+
+  <main class="review-main wrap wrap-narrow">
+    <div id="deck" class="deck" aria-live="polite" aria-label="Clips to review"></div>
+    <p id="review-status" class="status-line" role="status"></p>
+    <div class="review-actions" id="actions">
+      <button type="button" class="btn btn-secondary" id="nope" aria-keyshortcuts="ArrowLeft">
+        <i data-lucide="x"></i> No</button>
+      <button type="button" class="btn btn-primary" id="like" aria-keyshortcuts="ArrowRight">
+        <i data-lucide="check"></i> Like</button>
+    </div>
+    <p class="hint keys">Arrow keys decide, Z undoes.</p>
+  </main>
+
+  <!-- After a "No": why, in one tap. Never blocks: the next swipe closes it. -->
+  <section id="sheet" class="sheet" aria-labelledby="sheet-title" hidden>
+    <div class="sheet-inner wrap wrap-narrow">
+      <h2 id="sheet-title" class="sheet-title">Why not?</h2>
+      <div id="reasons" class="reason-toggles" role="group" aria-label="Reasons"></div>
+      <label class="field note-field">Note <span class="hint">(optional)</span>
+        <input id="note" maxlength="140" autocomplete="off" placeholder="What would make it work?">
+      </label>
+      <p id="note-count" class="hint tabular">0 of 140</p>
+      <div class="cluster">
+        <button type="button" class="btn btn-primary" id="sheet-save">Save</button>
+        <button type="button" class="btn btn-ghost" id="sheet-skip">Skip</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="vendor/lucide/lucide.min.js"></script>
+  <script src="vendor/motion/motion.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/review.js"></script>
+</body>
+</html>

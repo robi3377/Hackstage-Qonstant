@@ -1,0 +1,42 @@
+{
+  "_about": "Riverside Arena, invented for the demo. Meters, origin top-left, x to the right, y down, the stage at the top. Angles are degrees clockwise from 'up' (0 = toward the stage, 90 = right, 180 = toward the audience). Walls are listed as runs; the app splits each run into segments of about segment_m. A run goes from -> to with the room on its right-hand side, so it faces the direction of the run + 90 degrees. A wall is only seen from the side it faces: people in the stands look over the front of the stands.",
+  "name": "Riverside Arena",
+  "width_m": 40,
+  "depth_m": 30,
+  "outline": [[0, 0], [40, 0], [40, 30], [0, 30]],
+  "stage": {"polygon": [[10, 2], [30, 2], [30, 8], [10, 8]], "front": [[10, 8], [30, 8]]},
+  "zones": {
+    "Front-Left": [[9, 9.5], [20, 9.5], [20, 15.5], [5, 15.5]],
+    "Front-Right": [[20, 9.5], [31, 9.5], [35, 15.5], [20, 15.5]],
+    "Back-Left": [[5, 15.5], [20, 15.5], [20, 22], [3, 22]],
+    "Back-Right": [[20, 15.5], [35, 15.5], [37, 22], [20, 22]],
+    "Stands": [[3, 23.5], [37, 23.5], [37, 29], [3, 29]]
+  },
+  "segment_m": 2,
+  "walls": [
+    {"label": "Stage wall", "kind": "stage_back", "from": [0, 2], "to": [40, 2]},
+    {"label": "Screen", "kind": "screen", "from": [17, 6.5], "to": [23, 6.5]},
+    {"label": "Left wall", "kind": "side_wall", "from": [0, 30], "to": [0, 2]},
+    {"label": "Right wall", "kind": "side_wall", "from": [40, 2], "to": [40, 30]},
+    {"label": "Back wall", "kind": "back_wall", "from": [40, 30], "to": [0, 30]},
+    {"label": "Stands front", "kind": "stands_front", "from": [37, 23], "to": [3, 23]}
+  ],
+  "mount_points": [
+    {"id": "stage-far-left", "label": "the far left of the stage wall", "x": 5, "y": 2, "facing_deg": 180},
+    {"id": "stage-left", "label": "the left of the stage", "x": 11, "y": 2, "facing_deg": 180},
+    {"id": "stage-inner-left", "label": "the stage wall left of the screen", "x": 15, "y": 2, "facing_deg": 180},
+    {"id": "screen-center", "label": "the middle of the screen", "x": 20, "y": 6.5, "facing_deg": 180},
+    {"id": "stage-inner-right", "label": "the stage wall right of the screen", "x": 25, "y": 2, "facing_deg": 180},
+    {"id": "stage-right", "label": "the right of the stage", "x": 29, "y": 2, "facing_deg": 180},
+    {"id": "stage-far-right", "label": "the far right of the stage wall", "x": 35, "y": 2, "facing_deg": 180},
+    {"id": "left-wall", "label": "the left wall", "x": 0, "y": 11, "facing_deg": 90},
+    {"id": "right-wall", "label": "the right wall", "x": 40, "y": 11, "facing_deg": 270},
+    {"id": "stands-front", "label": "the front of the stands", "x": 19, "y": 23, "facing_deg": 0},
+    {"id": "back-wall", "label": "the back wall", "x": 19, "y": 30, "facing_deg": 0}
+  ],
+  "banners": [
+    {"sponsor_id": "zentrix", "mount_point": "stage-left", "width_m": 3},
+    {"sponsor_id": "lunora", "mount_point": "screen-center", "width_m": 3},
+    {"sponsor_id": "quilla", "mount_point": "stage-right", "width_m": 3}
+  ]
+}

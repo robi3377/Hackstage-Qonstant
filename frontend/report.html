@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="paper" data-role="brand">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2ec">
+  <meta name="description" content="Afterglow sponsor report: what the fans' clips showed of one sponsor.">
+  <title>Sponsor report, Afterglow</title>
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="report">
+  <header class="report-bar">
+    <a class="btn btn-ghost btn-sm" href="dashboard.html#brand"><i data-lucide="arrow-left"></i> Brand</a>
+    <button type="button" class="btn btn-primary" id="print"><i data-lucide="printer"></i> Print or save as PDF</button>
+  </header>
+
+  <main>
+    <section class="report-cover">
+      <p class="small muted"><span class="wordmark">Afterglow</span> sponsor report</p>
+      <h1 id="report-title" class="display">Loading the report.</h1>
+      <p id="report-show" class="small muted"></p>
+      <p id="report-lead" class="lede"></p>
+      <h2>Exposure over the show</h2>
+      <div id="report-chart" class="chart-box"></div>
+    </section>
+
+    <section class="report-section new-page">
+      <h2>By song</h2>
+      <div id="report-songs"></div>
+      <h2>By zone</h2>
+      <div id="report-zones"></div>
+      <h2>Next to the other sponsors</h2>
+      <div id="report-compare"></div>
+    </section>
+
+    <section class="report-section new-page">
+      <h2>Top clips with the logo</h2>
+      <div id="report-clips"></div>
+      <h2 class="keep">Where the banner should have been</h2>
+      <p class="label">Simulated estimate</p>
+      <div id="report-places"></div>
+    </section>
+
+    <section class="report-section new-page method">
+      <h2>How this was measured</h2>
+      <p id="report-method-1"></p>
+      <p id="report-method-2"></p>
+    </section>
+  </main>
+
+  <script src="vendor/chart.js/chart.umd.min.js"></script>
+  <script src="vendor/lucide/lucide.min.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/chart-theme.js"></script>
+  <script src="js/brand.js"></script>
+  <script src="js/report.js"></script>
+</body>
+</html>

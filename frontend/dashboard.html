@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en" data-role="artist">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141112">
+  <meta name="description" content="Afterglow for the artist, the brands and the organizer.">
+  <title>Afterglow</title>
+  <link rel="icon" href="icons/icon-192.png" type="image/png">
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // The role's color before the first paint; js/dashboard.js does the rest.
+    (function () {
+      var seen = "1";
+      try { seen = localStorage.getItem("afterglow.welcomed"); } catch (_) { /* private mode */ }
+      if (!seen && !location.hash && !location.search) { location.replace("./"); return; }     // first visit: the opening
+      var role = location.hash.slice(1).split("/")[0].replace("sponsor", "brand");
+      if (role === "brand" || role === "organizer") document.documentElement.dataset.role = role;
+    })();
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dash">
+  <!-- The four roles, the same bar on every page. Each role has its own color (css/tokens.css). -->
+  <header class="roles">
+    <div class="roles-in">
+      <a class="wordmark" href="./">Afterglow</a>
+      <nav class="roles-nav" aria-label="Roles">
+      <a href="./" data-go="fan">Fan</a>
+      <a href="dashboard.html#artist" data-go="artist" aria-current="page">Artist</a>
+      <a href="dashboard.html#brand" data-go="brand">Brand</a>
+      <a href="dashboard.html#organizer" data-go="organizer">Organizer</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1 class="sr-only">Afterglow</h1>
+
+    <!-- ============ Artist ============ -->
+    <section id="panel-artist" class="panel" aria-label="Artist">
+      <div class="tabs view-tabs" role="tablist" aria-label="Artist tools">
+        <button type="button" role="tab" id="tab-artist-review" data-view="artist/review" aria-controls="view-artist-review" aria-selected="true">Review</button>
+        <button type="button" role="tab" id="tab-artist-style" data-view="artist/style" aria-controls="view-artist-style" aria-selected="false" tabindex="-1">Style DNA</button>
+        <button type="button" role="tab" id="tab-artist-make" data-view="artist/make" aria-controls="view-artist-make" aria-selected="false" tabindex="-1">Make edits</button>
+        <button type="button" role="tab" id="tab-artist-posts" data-view="artist/posts" aria-controls="view-artist-posts" aria-selected="false" tabindex="-1">Posts</button>
+      </div>
+      <p id="studio-status" class="status-line studio-status" role="status"></p>
+
+      <div id="view-artist-review" class="view" role="tabpanel" aria-labelledby="tab-artist-review">
+        <h2 id="artist-lead" class="display-sm panel-title">Loading the clips.</h2>
+        <section class="review-go" aria-label="Review clips">
+          <a class="action-hero" id="review-go" href="review.html">
+            <i data-lucide="play"></i>
+            <span class="action-word" id="review-word">Review clips</span>
+          </a>
+          <details class="disclosure phone-review" id="review-phone">
+            <summary>Swipe on a phone <i data-lucide="chevron-down"></i></summary>
+            <div class="qr-small">
+              <div id="review-qr"></div>
+              <p id="review-url" class="hint"></p>
+            </div>
+          </details>
+        </section>
+
+        <section class="section" aria-labelledby="prefs-title">
+          <div class="section-head">
+            <h2 id="prefs-title">Your taste</h2>
+            <span id="review-count" class="label"></span>
+          </div>
+          <p id="review-taste" class="taste">Loading what Afterglow has learned.</p>
+          <h3 class="table-head">Best clips for your taste</h3>
+          <div id="review-top" class="table-wrap"><p class="empty">Loading the clips.</p></div>
+          <div id="review-history"></div>
+          <div class="cluster demo-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="review-simulate">Simulate 10 decisions</button>
+            <span class="label">Simulated</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="review-reset">Forget what was learned</button>
+          </div>
+          <p id="review-status" class="status-line" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <div id="view-artist-style" class="view" role="tabpanel" aria-labelledby="tab-artist-style" hidden>
+        <h2 id="pair-title" class="display-sm panel-title wide">Which edit is closer to you?</h2>
+        <p class="label view-label">AI-generated edits</p>
+        <div class="pair-controls">
+          <label class="field">Song <select id="pair-song"><option value="">Any song</option></select></label>
+          <div class="field">
+            <label for="explore">How far to look</label>
+            <div class="explore"><span class="hint" aria-hidden="true">Safe</span>
+              <input id="explore" type="range" min="0" max="100" value="50" step="5" aria-label="From safe to explore">
+              <span class="hint" aria-hidden="true">Explore</span></div>
+          </div>
+        </div>
+        <div class="studio-grid">
+          <div>
+            <div id="pair"><p class="empty">Loading the edits.</p></div>
+            <div class="cluster pair-after">
+              <button type="button" class="btn btn-ghost" id="tie" hidden>Can't decide</button>
+            </div>
+          </div>
+          <div class="dna-panel">
+            <div class="section-head">
+              <h3>Style DNA</h3>
+              <span id="dna-count" class="label"></span>
+            </div>
+            <p id="dna-sentence" class="taste" aria-live="polite"></p>
+            <ol id="dna" class="dna" aria-describedby="dna-key"></ol>
+            <p id="dna-key" class="sr-only">The large dot is your taste now, the small one before your last choice.</p>
+            <div id="plan-text" class="plan-text" aria-live="polite"></div>
+            <div class="cluster dna-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="write-plan">Write a plan for the next edit</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="forget-style" hidden>Forget these choices</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-artist-make" class="view" role="tabpanel" aria-labelledby="tab-artist-make" hidden>
+        <h2 id="make-lead" class="display-sm panel-title wide">Loading the songs.</h2>
+        <p class="label view-label">AI-generated edits</p>
+        <div class="layers" role="group" aria-label="What goes into new edits">
+          <label class="check"><input type="checkbox" id="blur-crowd" checked aria-describedby="options-note"> Blur crowd</label>
+          <label class="check"><input type="checkbox" id="subtitles"> <span>Subtitles
+            <span class="label after">Invented lyrics</span></span></label>
+        </div>
+        <p id="options-note" class="hint" aria-live="polite"></p>
+        <div id="studio-songs" class="table-wrap"><p class="empty">Loading the songs.</p></div>
+        <div class="cluster demo-row">
+          <button type="button" class="btn btn-secondary btn-sm" id="prepare">Prepare for demo</button>
+        </div>
+      </div>
+
+      <div id="view-artist-posts" class="view" role="tabpanel" aria-labelledby="tab-artist-posts" hidden>
+        <h2 id="posts-lead" class="display-sm panel-title wide">Loading the edits.</h2>
+        <p class="label view-label">Views and likes simulated</p>
+        <p id="posts-line" class="small"></p>
+        <div id="player" class="player"></div>
+        <div id="posts" class="table-wrap"></div>
+        <div id="posts-old"></div>
+      </div>
+    </section>
+
+    <!-- ============ Brand: one brand at a time, in its own color ============ -->
+    <section id="panel-brand" class="panel" aria-label="Brand" hidden>
+      <div class="brand-bar">
+        <div id="brand-pick" class="brand-pick" role="group" aria-label="Brand"></div>
+        <a class="btn btn-primary" id="brand-report" href="report.html"><i data-lucide="file-text"></i> Open the report</a>
+      </div>
+      <div class="tabs view-tabs" role="tablist" aria-label="Brand tools">
+        <button type="button" role="tab" id="tab-brand-exposure" data-view="brand/exposure" aria-controls="view-brand-exposure" aria-selected="true">Exposure</button>
+        <button type="button" role="tab" id="tab-brand-frame" data-view="brand/frame" aria-controls="view-brand-frame" aria-selected="false" tabindex="-1">In frame</button>
+        <button type="button" role="tab" id="tab-brand-placement" data-view="brand/placement" aria-controls="view-brand-placement" aria-selected="false" tabindex="-1">Placement</button>
+        <button type="button" role="tab" id="tab-brand-challenges" data-view="brand/challenges" aria-controls="view-brand-challenges" aria-selected="false" tabindex="-1">Challenges</button>
+      </div>
+
+      <div id="view-brand-exposure" class="view" role="tabpanel" aria-labelledby="tab-brand-exposure">
+        <h2 id="sponsor-lead" class="display-sm panel-title wide">Loading Brand View.</h2>
+        <p class="label view-label">Mostly simulated clips</p>
+
+        <section class="section" aria-labelledby="brand-time-title">
+          <h2 id="brand-time-title">Over the show</h2>
+          <div id="brand-time-chart" class="chart-box"></div>
+        </section>
+
+        <div class="split">
+          <section class="section" aria-labelledby="brand-song-title">
+            <h2 id="brand-song-title">By song</h2>
+            <div id="brand-song-chart" class="chart-box bars"></div>
+          </section>
+          <section class="section" aria-labelledby="brand-zone-title">
+            <h2 id="brand-zone-title">By zone</h2>
+            <div id="brand-zone-chart" class="chart-box bars"></div>
+          </section>
+        </div>
+
+        <section class="section" aria-labelledby="brand-compare-title">
+          <h2 id="brand-compare-title">Next to the other brands</h2>
+          <div id="brand-compare-chart" class="chart-box bars"></div>
+        </section>
+      </div>
+
+      <div id="view-brand-frame" class="view" role="tabpanel" aria-labelledby="tab-brand-frame" hidden>
+        <h2 id="frame-lead" class="display-sm panel-title wide">Loading the frames.</h2>
+        <p class="label view-label">Mostly simulated clips</p>
+
+        <div class="split">
+          <section class="section" aria-labelledby="brand-position-title">
+            <h2 id="brand-position-title">Seconds by position</h2>
+            <div id="brand-position-chart" class="chart-box bars"></div>
+          </section>
+          <section class="section" aria-labelledby="brand-size-title">
+            <h2 id="brand-size-title">Seconds by logo size</h2>
+            <div id="brand-size-chart" class="chart-box bars"></div>
+          </section>
+        </div>
+
+        <section class="section" id="brand-clips-section" aria-labelledby="brand-clips-title" hidden>
+          <h2 id="brand-clips-title">Top clips</h2>
+          <div id="brand-clips"></div>
+        </section>
+      </div>
+
+      <div id="view-brand-placement" class="view" role="tabpanel" aria-labelledby="tab-brand-placement" hidden>
+        <h2 id="brand-place" class="display-sm panel-title wide">Loading the placements.</h2>
+        <p class="label view-label">Simulated estimate</p>
+        <div id="brand-places" class="table-wrap"></div>
+        <div class="cluster place-actions">
+          <a class="btn btn-secondary" id="brand-venue" href="#organizer/venue">See it on the venue plan</a>
+        </div>
+      </div>
+
+      <div id="view-brand-challenges" class="view" role="tabpanel" aria-labelledby="tab-brand-challenges" hidden>
+        <h2 id="sponsored-lead" class="display-sm panel-title wide">Loading the challenges.</h2>
+        <p class="label view-label">Simulated show</p>
+        <div id="sponsored" class="table-wrap"></div>
+
+        <section class="section" aria-labelledby="launch-title">
+          <h2 id="launch-title">Launch a challenge</h2>
+          <form id="sponsored-form" class="sponsor-form">
+            <div class="form-grid">
+              <label class="field">Song <select name="song" required></select></label>
+              <label class="field">Moment <select name="section" required></select></label>
+              <label class="field">Zone <select name="zone"><option value="">Any zone</option></select></label>
+              <label class="field">Points per clip <input name="reward_points" type="number" min="5" max="100" value="30" required></label>
+              <label class="field">Budget in points <input name="budget_points" type="number" min="5" max="20000" value="300" required></label>
+              <label class="field wide">Title <input name="title" maxlength="90" placeholder="Zentrix: film the confetti moment"></label>
+            </div>
+            <div class="cluster">
+              <button type="submit" class="btn btn-secondary">Launch challenge</button>
+              <span id="sponsored-status" class="status-line" aria-live="polite"></span>
+            </div>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <!-- ============ Organizer ============ -->
+    <section id="panel-organizer" class="panel" aria-label="Organizer" hidden>
+      <div class="tabs view-tabs" role="tablist" aria-label="Organizer tools">
+        <button type="button" role="tab" id="tab-organizer-live" data-view="organizer/live" aria-controls="view-organizer-live" aria-selected="true">Live</button>
+        <button type="button" role="tab" id="tab-organizer-show" data-view="organizer/show" aria-controls="view-organizer-show" aria-selected="false" tabindex="-1">Show</button>
+        <button type="button" role="tab" id="tab-organizer-gaps" data-view="organizer/gaps" aria-controls="view-organizer-gaps" aria-selected="false" tabindex="-1">Gaps</button>
+        <button type="button" role="tab" id="tab-organizer-fans" data-view="organizer/fans" aria-controls="view-organizer-fans" aria-selected="false" tabindex="-1">Fans</button>
+        <button type="button" role="tab" id="tab-organizer-venue" data-view="organizer/venue" aria-controls="view-organizer-venue" aria-selected="false" tabindex="-1">Venue</button>
+        <button type="button" role="tab" id="tab-organizer-scan" data-view="organizer/scan" aria-controls="view-organizer-scan" aria-selected="false" tabindex="-1">Scan</button>
+      </div>
+
+      <div id="view-organizer-live" class="view" role="tabpanel" aria-labelledby="tab-organizer-live">
+        <h2 id="crowd-title" class="display-sm panel-title wide">Loading the live crowd.</h2>
+        <p class="label view-label">Simulated people</p>
+        <p id="crowd-lead" class="taste"></p>
+        <div class="venue-split crowd-split">
+          <div id="crowd-plan" class="crowd-plan"></div>
+          <div class="venue-walls-box">
+            <h3 id="crowd-bars-title" class="table-head">People now</h3>
+            <div id="crowd-bars" class="chart-box bars"></div>
+            <p class="crowd-clock"><span id="crowd-clock" class="small muted"></span>
+              <button type="button" class="btn btn-ghost btn-sm" id="crowd-pause" disabled>Pause</button></p>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-organizer-show" class="view" role="tabpanel" aria-labelledby="tab-organizer-show" hidden>
+        <h2 id="organizer-lead" class="display-sm panel-title wide">Loading Show Pulse.</h2>
+        <p class="label view-label">Mostly simulated clips</p>
+
+        <section class="section" aria-labelledby="energy-title">
+          <h2 id="energy-title">Crowd energy</h2>
+          <div id="energy-chart" class="chart-box"></div>
+        </section>
+
+        <section class="section" aria-labelledby="coverage-title">
+          <h2 id="coverage-title">Useful clips per zone</h2>
+          <div id="coverage" class="chart-box bars"></div>
+        </section>
+      </div>
+
+      <div id="view-organizer-gaps" class="view" role="tabpanel" aria-labelledby="tab-organizer-gaps" hidden>
+        <h2 id="gaps-title" class="display-sm panel-title wide">Loading the gaps.</h2>
+        <p class="label view-label">Mostly simulated clips</p>
+        <div class="cluster">
+          <button type="button" class="btn btn-primary" id="tick-once">Simulate one step</button>
+          <button type="button" class="btn btn-secondary" id="tick-auto" aria-pressed="false">Auto: every 5 s</button>
+          <span id="tick-status" class="status-line" aria-live="polite"></span>
+        </div>
+        <ol id="feed" class="feed" aria-label="What just happened"></ol>
+        <div id="gaps" class="table-wrap gaps"></div>
+
+        <section class="section" aria-labelledby="matcher-title">
+          <div class="section-head">
+            <h2 id="matcher-title">Challenge Matcher vs random</h2>
+            <span class="label">Simulation</span>
+          </div>
+          <div id="matcher-tiles" class="matcher-summary"></div>
+          <div id="sim-chart" class="chart-box"></div>
+        </section>
+      </div>
+
+      <div id="view-organizer-fans" class="view" role="tabpanel" aria-labelledby="tab-organizer-fans" hidden>
+        <h2 id="fan-lead" class="display-sm panel-title wide">Loading the fans.</h2>
+        <p class="label view-label">Mostly simulated fans</p>
+
+        <section class="section" aria-labelledby="funnel-title">
+          <div class="section-head">
+            <h2 id="funnel-title">From ticket to challenge</h2>
+          </div>
+          <div id="funnel" class="chart-box bars"><p class="empty">Loading the funnel.</p></div>
+        </section>
+
+        <section class="section" aria-labelledby="fan-challenges-title">
+          <div class="section-head">
+            <h2 id="fan-challenges-title">Open challenges</h2>
+            <span id="fan-challenges-count" class="label"></span>
+          </div>
+          <div id="fan-challenges" class="table-wrap"><p class="empty">Loading the challenges.</p></div>
+        </section>
+
+        <section class="section" aria-labelledby="fan-board-title">
+          <div class="section-head">
+            <h2 id="fan-board-title">Leaderboard</h2>
+          </div>
+          <div id="fan-board" class="table-wrap"><p class="empty">Loading the leaderboard.</p></div>
+        </section>
+      </div>
+
+      <div id="view-organizer-venue" class="view" role="tabpanel" aria-labelledby="tab-organizer-venue" hidden>
+        <section id="venue-section" aria-labelledby="venue-lead">
+        <h2 id="venue-lead" class="display-sm panel-title wide">Loading the venue plan.</h2>
+        <p id="venue-name" class="label view-label"></p>
+        <p id="venue-problem" class="status-line" data-tone="error" role="status"></p>
+        <div class="layers" role="group" aria-label="Layers on the plan">
+          <label class="check"><input type="checkbox" id="layer-walls" checked> Wall exposure</label>
+          <label class="check"><input type="checkbox" id="layer-positions"> <span>Filming positions
+            <span class="label after">Estimated positions</span></span></label>
+          <label class="check" id="layer-saw-label"><input type="checkbox" id="layer-saw" disabled> What each clip saw</label>
+        </div>
+        <p id="venue-legend" class="sr-only"></p>
+        <div class="venue-split">
+          <div id="venue-layout" class="venue-layout">
+            <div id="venue-plan" class="venue-plan"></div>
+            <div id="venue-panel" class="venue-panel" aria-live="polite" hidden></div>
+          </div>
+          <div class="venue-walls-box">
+            <h3 class="table-head">Where the cameras point</h3>
+            <div id="venue-walls" class="chart-box bars"></div>
+            <button type="button" class="btn btn-ghost btn-sm" id="venue-walls-more" aria-controls="venue-walls" hidden></button>
+          </div>
+        </div>
+        <p class="venue-live"><span id="venue-live" role="status"></span> <span class="label" data-venue-note></span></p>
+        <p id="venue-keys" class="sr-only">Drag a banner along the walls, or focus it and use the arrow keys: Enter keeps the spot,
+          Escape puts it back. In the dots, the arrow keys go from clip to clip and Enter shows what it filmed.</p>
+        <p id="venue-fit" class="sr-only"></p>
+        <ol id="venue-tips" class="rows plain venue-tips"></ol>
+        <div class="cluster">
+          <button type="button" class="btn btn-ghost btn-sm" id="venue-reset" disabled>Show actual layout</button>
+        </div>
+        </section>
+      </div>
+
+      <div id="view-organizer-scan" class="view" role="tabpanel" aria-labelledby="tab-organizer-scan" hidden>
+        <h2 id="scan-title" class="display-sm panel-title wide">Loading Moment Scan.</h2>
+        <p id="scan-label" class="label view-label"></p>
+        <div id="scan" class="table-wrap"></div>
+        <p id="scan-cost" class="hint"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dash-foot wrap">
+    <p class="small muted"><span id="show-line">Loading the show.</span> <span class="label after">Simulated show</span></p>
+    <div class="cluster small muted"><p><span id="live-status">Live.</span> <span id="updated"></span></p>
+      <button type="button" class="btn btn-ghost btn-sm" id="refresh"><i data-lucide="refresh-cw"></i> Refresh</button></div>
+  </footer>
+
+  <script src="vendor/chart.js/chart.umd.min.js"></script>
+  <script src="vendor/lucide/lucide.min.js"></script>
+  <script src="vendor/qrcode-generator/qrcode.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/chart-theme.js"></script>
+  <script src="js/brand.js"></script>
+  <script src="js/studio.js"></script>
+  <script src="js/venue-plan.js"></script>
+  <script src="js/live-crowd.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

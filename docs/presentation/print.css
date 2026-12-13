@@ -1,0 +1,94 @@
+/* Afterglow, the product document: A4 pages on the paper tokens of frontend/css/tokens.css (data-theme="paper").
+   Every .page is exactly one sheet; build_presentation.py stops if something does not fit. Coral marks one arrow, nothing else. */
+
+/* The app's own fonts (base.css has the same four files, with the app's layout around them). */
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-stretch: 75% 100%;
+  src: url("../../frontend/fonts/bricolage-grotesque-latin-standard-normal.woff2") format("woff2"); }
+@font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900;
+  src: url("../../frontend/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2"); }
+
+@page { size: 210mm 297mm; margin: 0; }
+
+* { box-sizing: border-box; }
+html { background: #ddd5cc; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; color: var(--text); font: 400 11pt/1.48 var(--font-ui); counter-reset: page; text-wrap: pretty; }
+p, h1, h2, h3, figure, dl, dd, table { margin: 0; }
+
+.page { position: relative; width: 210mm; height: 297mm; margin: 8mm auto; padding: 19mm 20mm 24mm; overflow: hidden; background: var(--bg);
+  counter-increment: page; display: flex; flex-direction: column; }
+.page::after { content: counter(page); position: absolute; right: 20mm; bottom: 11mm; color: var(--muted); font-size: 9pt; }
+.page::before { content: "Afterglow"; position: absolute; left: 20mm; bottom: 11mm; color: var(--muted); font-size: 9pt; }
+.cover::before, .cover::after { content: none; }
+@media print {
+  html { background: none; }
+  .page { margin: 0; break-after: page; break-inside: avoid; }
+  .page:last-of-type { break-after: auto; }
+}
+
+/* ------------------------------------------------------------------ type */
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: 31pt; font-weight: 700; line-height: 1.04; letter-spacing: -0.03em; max-width: 150mm; margin-bottom: 7mm; }
+h3 { font-size: 15pt; font-weight: 650; line-height: 1.2; margin-bottom: 2mm; }
+b { font-weight: 650; }
+.role { color: var(--muted); font-size: 11pt; font-weight: 600; margin-bottom: 2mm; }
+.text { max-width: 146mm; }
+.text p + p { margin-top: 3mm; }
+.page > .text + *, .page > .columns + *, .page > .row + *, .page > figure + *, .page > svg + *, .page > table + * { margin-top: 6.5mm; }
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 0 9mm; }
+.page > .push { margin-top: auto; }                       /* the last block stands on the bottom margin */
+.page > :has(+ .push) { margin-bottom: 6.5mm; }
+[data-v] { white-space: nowrap; }                         /* "Back-Right" stays in one piece */
+.rule { border-top: 1px solid var(--line-strong); padding-top: 5mm; }
+.text.rule { max-width: none; }
+.text.rule p { max-width: 150mm; }
+
+/* ----------------------------------------------------------------- cover */
+.cover { padding-top: 62mm; }
+.cover h1 { font-size: 96pt; font-weight: 750; line-height: 0.95; letter-spacing: -0.045em; font-stretch: 85%; margin-left: -1.5mm; }
+.cover .what { font: 600 20pt/1.28 var(--font-display); letter-spacing: -0.015em; max-width: 138mm; margin-top: 12mm; }
+.cover .facts { margin-top: auto; border-top: 1px solid var(--line-strong); padding-top: 5mm; display: grid; grid-template-columns: 1fr 1fr; gap: 0 9mm;
+  font-size: 10.5pt; }
+.cover .facts p + p { margin-top: 1mm; }
+.cover .facts .quiet { color: var(--muted); }
+
+/* --------------------------------------------------------------- figures */
+figure img { display: block; width: 100%; border-radius: 10px; }
+figcaption, .under { margin-top: 2.2mm; color: var(--muted); font-size: 9pt; line-height: 1.4; }
+.page > .row + .under { margin-top: 2.2mm; }
+figcaption b, .under b { color: var(--text); }
+.row { display: grid; gap: 0 7mm; align-items: start; }
+.phones { grid-template-columns: repeat(3, 1fr); }
+.phones-text { grid-template-columns: 51mm 51mm 1fr; }
+.phones-text > div p + p { margin-top: 3mm; }
+.halves { grid-template-columns: 1fr 1fr; }
+.beside { grid-template-columns: 62mm 1fr; gap: 0 9mm; }
+.beside.code { grid-template-columns: 36mm 1fr; }
+.beside.list { grid-template-columns: 54mm 1fr; }
+.sheet img { border-radius: 0; border: 1px solid var(--line-strong); }
+.stacked > * + * { margin-top: 3mm; }
+
+/* ---------------------------------------------------------------- tables */
+table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 9.8pt; line-height: 1.4; }
+th, td { text-align: left; vertical-align: top; padding: 1.8mm 5mm 1.8mm 0; border-bottom: 1px solid var(--line); }
+th:last-child, td:last-child { padding-right: 0; }
+thead th { color: var(--muted); font-weight: 500; font-size: 9pt; border-bottom-color: var(--line-strong); padding-top: 0; }
+tbody th { font-weight: 650; }
+.who th:first-child { width: 28mm; }
+.who th:nth-child(2) { width: 60mm; }
+.who th, .who td { padding-block: 2.4mm; }
+.honest th:first-child { width: 33mm; }
+.honest th:nth-child(2) { width: 61mm; }
+.tools th:first-child { width: 48mm; }
+
+/* Terms and what they mean: the privacy page. */
+.terms { display: grid; grid-template-columns: 1fr 1fr; gap: 5.5mm 9mm; }
+.terms dt { font-weight: 650; margin-bottom: 0.8mm; }
+.terms dd { line-height: 1.46; }
+
+/* -------------------------------------------------------------- the loop */
+.loop { display: block; width: 170mm; height: auto; }
+.loop rect { fill: none; stroke: var(--line-strong); stroke-width: 1; }
+.loop path { fill: none; stroke: var(--text); stroke-width: 1; }
+.loop .back { stroke: var(--fan); stroke-width: 2; }
+.loop text { font-family: var(--font-ui); font-size: 12.5px; fill: var(--muted); }
+.loop .name { font-family: var(--font-display); font-size: 19px; font-weight: 650; letter-spacing: -0.02em; fill: var(--text); }

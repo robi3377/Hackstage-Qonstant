@@ -1,0 +1,321 @@
+/* Afterglow base: fonts, typography, layout helpers and the shared components.
+   Needs tokens.css first. Page-specific styles live in style.css. */
+
+/* ------------------------------------------------------------------ fonts */
+/* Self-hosted variable fonts from Fontsource (OFL-1.1), latin + latin-ext. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  src: url("../fonts/bricolage-grotesque-latin-standard-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  src: url("../fonts/bricolage-grotesque-latin-ext-standard-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("../fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400 900;
+  src: url("../fonts/schibsted-grotesk-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ------------------------------------------------------------------ reset */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--t-17);
+  line-height: var(--leading);
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+img, svg, video, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+p, ul, ol, dl, figure, h1, h2, h3, h4 { margin: 0; }
+ul, ol { padding: 0; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+/* ------------------------------------------------------------- typography */
+h1, h2, .display, .title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+.display { font-size: var(--t-48); font-weight: 750; letter-spacing: -0.03em; }
+@media (min-width: 900px) { .display { font-size: var(--t-72); } }
+.display-sm { font-size: var(--t-32); }
+@media (min-width: 900px) { .display-sm { font-size: var(--t-48); } }
+h2, .title { font-size: var(--t-22); font-weight: 650; letter-spacing: -0.01em; line-height: 1.2; }
+h3 { font-size: var(--t-17); font-weight: 650; line-height: 1.3; }
+h4 { font-size: var(--t-15); font-weight: 650; }
+p { max-width: var(--measure); text-wrap: pretty; }
+.lede { font-size: var(--t-22); line-height: 1.35; max-width: 40ch; }
+.small, small { font-size: var(--t-15); }
+.tiny { font-size: var(--t-13); }
+.muted { color: var(--muted); }
+.key { color: var(--accent-text); }                /* the one number that matters */
+.num, td.num, th.num { font-variant-numeric: tabular-nums; }
+.tabular { font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
+.ticket-code { font-family: var(--font-code); font-size: 0.94em; letter-spacing: 0.02em; }
+strong, b { font-weight: 650; }
+
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 2px; }
+
+/* The small muted label for "Simulated", "AI-generated - Afterglow", "Analyzed by Claude"... */
+.label {
+  display: inline-block;
+  font-family: var(--font-ui);
+  font-size: var(--t-13);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.label .swatch { margin-right: var(--s-4); }
+/* A label after text in the same line: a little air, no separator character. */
+.with-label > .label, .label.after { margin-left: var(--s-8); }
+
+/* A sponsor's own color, next to its name (data, never decoration). */
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: 0; flex: none; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* --------------------------------------------------------------- layout */
+.wrap { width: 100%; max-width: var(--page); margin-inline: auto; padding-inline: var(--s-16); }
+@media (min-width: 720px) { .wrap { padding-inline: var(--s-32); } }
+.wrap-narrow { max-width: var(--page-narrow); }
+.stack > * + * { margin-top: var(--stack, var(--s-16)); }
+.stack-sm { --stack: var(--s-8); }
+.stack-lg { --stack: var(--s-32); }
+.cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-8) var(--s-12); }
+.cluster-between { justify-content: space-between; }
+.split { display: grid; gap: var(--s-24); }
+@media (min-width: 900px) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-48); } }
+
+/* Sections: white space and a thin rule, not boxes. */
+.section { padding-block: var(--s-32); border-top: 1px solid var(--line); }
+.section:first-child { border-top: 0; }
+.section > h2 + *, .section-head + * { margin-top: var(--s-12); }
+.section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s-8) var(--s-16); }
+.section-sub { color: var(--muted); font-size: var(--t-15); margin-top: var(--s-8); max-width: var(--measure); }
+
+/* -------------------------------------------------------------- buttons */
+.btn {
+  appearance: none;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-8);
+  min-height: var(--control-h);
+  padding: 0 var(--s-16);
+  border: 1px solid transparent;
+  border-radius: var(--r-control);
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--t-15);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: transform var(--d-fast) var(--ease), opacity var(--d-fast) var(--ease);
+}
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; }
+
+.btn-primary { background: var(--accent); color: var(--accent-ink); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-primary:active:not(:disabled) { background: var(--accent-active); }
+
+.btn-secondary { border-color: var(--line-strong); }
+.btn-secondary:hover:not(:disabled) { border-color: var(--text); background: var(--surface); }
+.btn-secondary:active:not(:disabled) { background: var(--surface-2); }
+.btn-secondary[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+.btn-ghost { padding-inline: var(--s-8); color: var(--text); }
+.btn-ghost:hover:not(:disabled) { background: var(--surface); }
+.btn-ghost:active:not(:disabled) { background: var(--surface-2); }
+.btn-ghost[aria-pressed="true"] { color: var(--accent-text); }
+
+.btn-sm { min-height: 36px; padding-inline: var(--s-12); font-size: var(--t-13); }
+.btn-sm.btn-ghost { padding-inline: var(--s-8); }
+.btn-block { width: 100%; }
+
+/* A button that reads like a link inside a sentence. */
+.link {
+  appearance: none; background: none; border: 0; padding: 0; margin: 0; cursor: pointer;
+  color: inherit; font: inherit; text-decoration: underline; text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+}
+.link:hover { text-decoration-color: currentColor; }
+.link:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 2px; }
+.link:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* --------------------------------------------------------------- inputs */
+.field { display: grid; gap: var(--s-8); font-size: var(--t-15); font-weight: 600; }
+.field .hint { font-weight: 400; }
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]), select, textarea {
+  width: 100%;
+  min-height: var(--control-h);
+  padding: 10px var(--s-12);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-control);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 16px;                 /* 16px or more: phones do not zoom in */
+  font-weight: 400;
+}
+textarea { resize: vertical; line-height: var(--leading); }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+input:hover:not(:disabled), select:hover:not(:disabled), textarea:hover:not(:disabled) { border-color: var(--muted); }
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--text); outline-offset: 1px; border-color: var(--text);
+}
+input:disabled, select:disabled, textarea:disabled { opacity: 0.5; cursor: not-allowed; }
+input[type="checkbox"], input[type="radio"] { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
+input[type="checkbox"]:focus-visible, input[type="radio"]:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+input[type="range"] { width: 100%; accent-color: var(--accent); }
+.check { display: flex; gap: var(--s-12); align-items: flex-start; font-weight: 500; font-size: var(--t-15); }
+.form { display: grid; gap: var(--s-16); }
+.form-error { color: var(--accent-text); font-size: var(--t-15); min-height: 0; }
+.form-error:empty { display: none; }
+.hint { color: var(--muted); font-size: var(--t-15); }
+
+/* --------------------------------------------------------------- tables */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+/* A box that scrolls can take keyboard focus (arrow keys scroll it): show where focus is. */
+.table-wrap:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 2px; }
+table.data { width: 100%; border-collapse: collapse; font-size: var(--t-15); }
+table.data th, table.data td { text-align: left; padding: 10px var(--s-12) 10px 0; border-bottom: 1px solid var(--line);
+  vertical-align: baseline; }
+table.data th:last-child, table.data td:last-child { padding-right: 0; }
+table.data thead th { color: var(--muted); font-size: var(--t-13); font-weight: 500; border-bottom-color: var(--line-strong);
+  white-space: nowrap; }
+table.data tbody th { font-weight: 600; }
+table.data .num { text-align: right; font-variant-numeric: tabular-nums; }
+/* Right-aligned but proportional: cells that mix numbers and words ("242 s, 30 clips", "3:30–7:10").
+   Schibsted's tabular figures also widen commas, periods and colons, which reads like monospace there. */
+table.data .r { text-align: right; }
+table.data .num + :not(.num), table.data .r + :not(.r) { padding-left: var(--s-24); }
+table.data td .btn { white-space: nowrap; }
+
+/* ------------------------------------------------------------------ tabs */
+/* Text tabs; the active one has an accent underline. */
+.tabs { display: flex; gap: var(--s-16); border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none;
+  margin-left: calc(-1 * var(--s-4)); }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs [role="tab"] {
+  appearance: none; position: relative; background: none; border: 0; cursor: pointer;
+  padding: var(--s-12) var(--s-4); min-height: var(--control-h);
+  color: var(--muted); font-size: var(--t-17); font-weight: 600; white-space: nowrap;
+}
+.tabs [role="tab"]:hover { color: var(--text); }
+.tabs [role="tab"][aria-selected="true"] { color: var(--text); }
+.tabs [role="tab"][aria-selected="true"]::after {
+  content: ""; position: absolute; left: var(--s-4); right: var(--s-4); bottom: 0; height: 2px; background: var(--accent);
+}
+/* Inside the tab: the scrolling tab strip would clip an outline drawn outside it. */
+.tabs [role="tab"]:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; border-radius: 4px; }
+
+/* -------------------------------------------------------------- list rows */
+/* Rows separated by 1px lines. */
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows > li { padding-block: var(--s-16); border-top: 1px solid var(--line); }
+.rows > li:last-child { border-bottom: 1px solid var(--line); }
+.row-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-12); }
+.row-head > :first-child { min-width: 0; }
+.row-meta { color: var(--muted); font-size: var(--t-15); margin-top: var(--s-4); }
+
+/* Definition list as rows of label / value. */
+.pairs { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--s-8) var(--s-24); font-size: var(--t-15); }
+.pairs dt { color: var(--muted); }
+.pairs dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ----------------------------------------------------------------- media */
+/* A frame for vertical video. */
+.media {
+  position: relative; aspect-ratio: 9 / 16; width: 100%; overflow: hidden;
+  border-radius: var(--r-media); background: #000;
+}
+.media > video, .media > img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ----------------------------------------------------------- empty, status */
+/* Empty state: one sentence and one action. */
+.empty { color: var(--muted); font-size: var(--t-15); }
+.empty .btn, .empty .link { margin-left: var(--s-4); }
+/* Inline status: a sentence where the thing happened. */
+.status-line { font-size: var(--t-15); color: var(--muted); min-height: 1.45em; }
+.status-line[data-tone="ok"] { color: var(--text); }
+.status-line[data-tone="error"], .status-line[data-tone="warn"] { color: var(--accent-text); }
+.status-line:empty { min-height: 0; }
+
+/* The only progress line: 2px, during an actual upload, next to the numbers. */
+.progress-line { height: 2px; background: var(--line); overflow: hidden; }
+.progress-line > span { display: block; height: 100%; background: var(--accent); transform-origin: left center;
+  transform: scaleX(0); transition: transform var(--d-base) var(--ease); }
+
+/* <details> with a quiet chevron. */
+details > summary { cursor: pointer; list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; border-radius: 2px; }
+.disclosure > summary { display: inline-flex; align-items: center; gap: var(--s-4); font-size: var(--t-15); font-weight: 600; }
+.disclosure > summary svg { width: 18px; height: 18px; transition: transform var(--d-fast) var(--ease); }
+.disclosure[open] > summary svg { transform: rotate(180deg); }
+.disclosure > summary:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong); }
+.disclosure > :not(summary) { margin-top: var(--s-12); }
+
+/* --------------------------------------------------------------- motion */
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: var(--d-base);
+  animation-timing-function: var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

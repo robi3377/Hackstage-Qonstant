@@ -1,0 +1,128 @@
+{
+  "made": {
+    "at": "2026-12-12T21:21:57+02:00",
+    "version": "0.1.0",
+    "scan_mode": "mock"
+  },
+  "show": {
+    "artist": "Mira Vale",
+    "name": "Afterglow Night",
+    "venue": "Riverside Arena",
+    "date": "10 December 2026",
+    "minutes": 19,
+    "songs": 5,
+    "zones": 5,
+    "brands": 3
+  },
+  "fans": {
+    "accounts": 31,
+    "simulated": 30,
+    "points": 7299,
+    "on_leaderboard": 26,
+    "took_challenge": 12
+  },
+  "clips": {
+    "all": 237,
+    "with_video": 26,
+    "no_video": 211,
+    "useful": 235,
+    "ai_generated": 12,
+    "usable_by_artist": 16
+  },
+  "pulse": {
+    "covered": 0.829,
+    "gaps": 8,
+    "worst_zone": "Stands",
+    "worst_gaps": 3,
+    "closed": 5,
+    "top_moment": "Neon Ferry chorus 1",
+    "merged_zones": "Back-Right and Stands",
+    "first_gap": "Low Orbit Love final chorus",
+    "first_gap_zone": "Stands"
+  },
+  "brand": {
+    "name": "Zentrix Energy",
+    "short": "Zentrix",
+    "adjusted": 583.5,
+    "raw": 710.7,
+    "seconds": 816.1,
+    "clips": 99,
+    "best_song": "Low Orbit Love",
+    "place_zone": "Front-Left",
+    "place_song": "Afterglow",
+    "place_gain": 34.5
+  },
+  "venue": {
+    "points": 567.1,
+    "delta": 82.0,
+    "from": "Back-Right and Stands",
+    "clips": 181,
+    "hidden": 54,
+    "width_m": 40.0,
+    "depth_m": 30.0
+  },
+  "style": {
+    "choices": 5,
+    "sentence": "No clear style after 5 choices yet.",
+    "dimensions": 8,
+    "edits": 9,
+    "best_match": 0.8576,
+    "best_song": "Glass Tide"
+  },
+  "review": {
+    "decisions": 10,
+    "simulated": 10,
+    "sentence": "You skip shaky clips and like the most intense moments.",
+    "waiting": 16,
+    "left_out": 33
+  },
+  "matcher": {
+    "rounds": 10,
+    "runs": 40,
+    "half_matcher": 41,
+    "half_random": 35,
+    "lift": 0.18921257571387362,
+    "end_matcher": 56,
+    "end_random": 56,
+    "end_tfidf": 57
+  },
+  "scan": {
+    "clips": 26,
+    "by_claude": 0,
+    "seconds": 1.424,
+    "cost": 0.0415,
+    "tokens": 5369,
+    "model": "claude-opus-5-5",
+    "prices_as_of": "November 2026"
+  },
+  "fan": {
+    "ticket": "AG-DEMO-0002",
+    "handle": "Fan 1838",
+    "clips": 4,
+    "points": 129,
+    "earned_line": "+62: steady, sharp shot at the peak of the Glass Tide chorus, only 5 s long, challenge completed",
+    "challenge_song": "Glass Tide",
+    "challenge_points": 62,
+    "recap_s": 18,
+    "recap_clips": 4,
+    "rank": 26,
+    "of": 26
+  },
+  "crowd": {
+    "people": 600
+  },
+  "rules": {
+    "chunk_mb": 2,
+    "cap": 500,
+    "expiry_days": 90,
+    "frames": 12,
+    "k": 5,
+    "offers": 3,
+    "open": 2,
+    "parent_age": 16,
+    "license_age": 18,
+    "levels": 3,
+    "variants": 3,
+    "test_clips_hidden": 10
+  }
+}

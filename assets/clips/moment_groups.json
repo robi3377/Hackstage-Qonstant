@@ -1,0 +1,43 @@
+{
+  "_about": "Read by scripts/ingest_assets.py. A group = the same moment filmed from different angles: its clips get the same music track and the exact same start offset, so their audio matches and Artist Studio can cut between the angles. energy (calm / medium / high) picks a quiet or loud section of the music; leave it out to measure it from the clip's motion. zone: where the simulated fan stood (else assigned in turn). crop_x: where to crop the landscape frame to vertical, 0 = left edge, 0.5 = center, 1 = right edge. Groups were chosen by looking at the frames; edit freely.",
+  "groups": {
+    "pyro_peak": {
+      "_note": "CO2 jets and sparklers, singer reaching out: two close-ups at the front, two wide shots from the crowd.",
+      "energy": "high",
+      "clips": [
+        {"file": "kling_20261212_VIDEO_realistic__1112_0.mp4", "zone": "Front-Left", "crop_x": 0.5},
+        {"file": "kling_20261212_VIDEO_vertical_h_1123_0.mp4", "zone": "Front-Right", "crop_x": 0.5},
+        {"file": "kling_20261212_VIDEO_realistic__1132_0.mp4", "zone": "Back-Left", "crop_x": 0.52},
+        {"file": "kling_20261212_VIDEO_vertical_h_1129_0.mp4", "zone": "Back-Right", "crop_x": 0.52}
+      ]
+    },
+    "stands_wide": {
+      "_note": "Wide view of the whole stage from the raised side stands.",
+      "energy": "calm",
+      "clips": [
+        {"file": "kling_20261212_VIDEO_vertical_h_1115_0.mp4", "zone": "Stands", "crop_x": 0.38},
+        {"file": "kling_20261212_VIDEO_vertical_h_1120_0.mp4", "zone": "Stands", "crop_x": 0.4}
+      ]
+    },
+    "front_left_close": {
+      "_note": "Close to the stage, singer on the left of the frame, hands up.",
+      "energy": "medium",
+      "clips": [
+        {"file": "kling_20261212_VIDEO_realistic__1108_0.mp4", "zone": "Front-Left", "crop_x": 0.27},
+        {"file": "kling_20261212_VIDEO_vertical_h_1122_0.mp4", "zone": "Front-Left", "crop_x": 0.3}
+      ]
+    },
+    "front_center_close": {
+      "_note": "Front row, singer in the middle, all three sponsor banners above the stage.",
+      "energy": "medium",
+      "clips": [
+        {"file": "kling_20261212_VIDEO_realistic__1122_0.mp4", "zone": "Front-Right", "crop_x": 0.45},
+        {"file": "kling_20261212_VIDEO_vertical_h_1126_0.mp4", "zone": "Front-Right", "crop_x": 0.5}
+      ]
+    }
+  },
+  "clips": {
+    "kling_20261211_VIDEO_vertical_h_4329_0.mp4": {"energy": "medium", "zone": "Back-Left", "crop_x": 0.45},
+    "kling_20261212_VIDEO_vertical_h_1132_0.mp4": {"energy": "calm", "zone": "Back-Right", "crop_x": 0.5}
+  }
+}
